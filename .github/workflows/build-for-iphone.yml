@@ -37,6 +37,7 @@ on:
           - theftpad
           - tribespad
           - utp
+          - ringpad
   pull_request:
     paths:
       - .github/workflows/build-for-iphone.yml
