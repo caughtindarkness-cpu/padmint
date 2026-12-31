@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "id": "ringpad",
+  "id": "ringpad-v0.1.2-padmint",
   "repo_url": "https://github.com/chrissotraidis/ringpad",
   "name": "RingPad",
   "game": "Sonic Adventure (Dreamcast, PAL v1.003)",
