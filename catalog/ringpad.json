@@ -1,30 +1,93 @@
 {
   "schema_version": 1,
   "id": "ringpad",
-  "repo_url": "https://github.com/chrissotraidis/ringpad",
   "name": "RingPad",
-  "game": "Sonic Adventure (Dreamcast)",
-  "player_targets": [
-    "ios"
+  "game": "Sonic Adventure (Dreamcast, PAL v1.003)",
+  "kind": "disc-translation",
+  "status": "experimental",
+  "inputs": [
+    {
+      "type": "dreamcast-gdi",
+      "formats": [
+        "gdi"
+      ],
+      "when": "build",
+      "description": "Your own Sonic Adventure PAL v1.003 disc (MK-5100050) as a GDI: choose the .gdi file, with track01.bin, track02.raw and track03.bin in the same folder. Other releases, CDI and CHD images are not supported."
+    }
   ],
-  "free_space_gb": 6,
-  "player_help": "https://github.com/chrissotraidis/ringpad#get-ringpad",
-  "reviewed_revision": null,
-  "notes": "RingPad owns its release recipe (ringpad-v...-padmint.json). Apple Silicon Mac builds a personal unsigned iPhone/iPad IPA from the player's own Sonic Adventure PAL v1.003 GDI; the build checks every track's hash first.",
-  "manifest": null,
-  "before_build": {
-    "commands": [
-      "brew install cmake"
-    ]
-  },
-  "player_next": {
+  "targets": {
     "ios": {
-      "sideload": true,
+      "hosts": {
+        "macos-arm64": "experimental"
+      },
+      "output": "ipa",
+      "check": "ipa",
       "steps": [
-        "Open RingPad and tap Import Game, then choose the folder that holds your Sonic Adventure PAL v1.003 .gdi and its three tracks. RingPad checks every track before installing it.",
-        "Tap ••• for save states, graphics, touch controls and controller settings. Dreamcast Original is the default picture.",
-        "For updates, install over the existing app with the same signing setup to keep your disc, saves and settings. Export your VMU save from ••• ▸ Game Files before changing how you install."
+        {
+          "stage": "compile",
+          "command": [
+            "python3",
+            "{repo}/scripts/build-personal.py",
+            "--gdi",
+            "{disc}",
+            "--output",
+            "{output}",
+            "--jobs",
+            "{jobs}"
+          ]
+        }
       ]
     }
+  },
+  "requirements": {
+    "disk_gb": 6,
+    "tools": [
+      {
+        "name": "git",
+        "version_args": [
+          "--version"
+        ],
+        "player": true,
+        "note": "Install the Xcode command-line tools."
+      },
+      {
+        "name": "cmake",
+        "version_args": [
+          "--version"
+        ],
+        "player": true,
+        "min_version": "3.24",
+        "note": "Install CMake 3.24 or newer: brew install cmake"
+      },
+      {
+        "name": "python3",
+        "version_args": [
+          "--version"
+        ],
+        "player": true,
+        "note": "Install the Xcode command-line tools."
+      },
+      {
+        "name": "curl",
+        "version_args": [
+          "--version"
+        ],
+        "player": true,
+        "note": "curl comes with macOS."
+      },
+      {
+        "name": "xcodebuild",
+        "version_args": [
+          "-version"
+        ],
+        "player": true,
+        "note": "Install full Xcode, open it once, and install the iOS platform."
+      }
+    ]
+  },
+  "notes": "Sonic Adventure's SH-4 code is translated ahead of time to C++ and compiled for ARM64 from the player's disc; pinned Flycast supplies the Dreamcast hardware layer and renders through MoltenVK. No JIT. Experimental iPhone/iPad build; see docs/KNOWN-ISSUES.md for validation limits. This local recipe does not imply availability in PadMint's catalog.",
+  "publication": {
+    "public_binaries": false,
+    "reason": "Recipe only: the app contains code translated from the player's own disc, so each player builds their own."
   }
 }
