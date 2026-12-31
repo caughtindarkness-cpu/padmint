@@ -632,6 +632,20 @@
       "checked": false
     },
     {
+      "id": "ringpad",
+      "name": "Ringpad",
+      "title": "Sonic Adventure DX",
+      "platform": "DC",
+      "game": "Sonic Adventure DX (DC)",
+      "repo": "https://github.com/chrissotraidis/ringpad",
+      "art": "https://raw.githubusercontent.com/chrissotraidis/padmint/main/art/utp.png",
+      "box_art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/13240/library_600x900_2x.jpg",
+      "box_back": "https://images.launchbox-app.com/5e2203a3-5298-4685-add6-58b420342591.jpg",
+      "box_spine": null,
+      "link": "padmint-ringpad",
+      "checked": false
+    },
+    {
       "id": "vaultpad",
       "name": "VaultPad",
       "title": "Fallout 2",
