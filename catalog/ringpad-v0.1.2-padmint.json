@@ -1,10 +1,16 @@
 {
   "schema_version": 1,
-  "id": "ringpad-v0.1.2-padmint",
+  "id": "ringpad",
   "repo_url": "https://github.com/chrissotraidis/ringpad",
-  "reviewed_revision": null,
-  "player_targets": ["ios"],
-  "player_game_file": "build",
+  "name": "RingPad",
+  "game": "Sonic Adventure (Dreamcast, PAL v1.003)",
+  "player_targets": [
+    "ios"
+  ],
+  "player_game_file": "in-app",
   "github_build": true,
+  "free_space_gb": 6,
+  "reviewed_revision": null,
+  "notes": "Testing GitHub build-time disc error.",
   "manifest": null
 }
